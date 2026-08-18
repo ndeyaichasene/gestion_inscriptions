@@ -13,4 +13,6 @@
 - `
 
 **Les entite**
-- `
+- ``
+
+**LES MODELS REPOSITORY DATABASE ET DEBUG**
