@@ -1,13 +1,14 @@
 <?php
-// id SERIAL PRIMARY KEY,
-// nom VARCHAR (50) NOT NULL
-class Statut{
-    private int $id;
+
+    // id SERIAL PRIMARY KEY,
+    // nom VARCHAR (50) NOT NULL
+class StatutTransfert{
+          private int $id;
     private string $nom;
 
-    public function __construct(int $id=0,string $nom="")
+    public function __construct(string $nom="")
     {
-        $this->id = $id;
+        
         $this->nom = $nom;
     }
     //getters
@@ -29,5 +30,4 @@ class Statut{
     {
         $this->nom = $nom;
     }
-    
 }

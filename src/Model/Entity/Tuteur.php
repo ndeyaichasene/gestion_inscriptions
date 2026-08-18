@@ -17,9 +17,8 @@ require_once (__DIR__)."/Eleve.php";
         private string $email;
         private ?Eleve $eleve;
 
-    public function __construct(int $id=0,string $nom="",string $prenom ="",string $telephone ="",string $email="",?Eleve $eleve=null)
+    public function __construct(string $nom="",string $prenom ="",string $telephone ="",string $email="",?Eleve $eleve=null)
     {
-        $this->id = $id;
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->telephone = $telephone;

@@ -1,4 +1,5 @@
 <?php
+require_once (__DIR__)."/Tuteur.php";
 
     // id SERIAL PRIMARY KEY,
     // nom VARCHAR (50) NOT NULL,
@@ -13,14 +14,16 @@
     private string $prenom;
     private string $matricule;
     private DateTime $dateNaissance;
+    private ?Tuteur $tuteur;
 
-    public function __construct(int $id=0,string $nom="",string $prenom="",string $matricule="",DateTime $dateNaissance)
+    public function __construct(string $nom="",string $prenom="",string $matricule="",DateTime $dateNaissance,?Tuteur $tuteur)
     {
-        $this->id = $id;
+        
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->matricule = $matricule;
         $this->dateNaissance = $dateNaissance;
+        $this->tuteur = $tuteur;
 
     }
     //getters
@@ -44,6 +47,10 @@
     {
         return $this->dateNaissance;
     }
+       public  function getTuteur(): ?Tuteur
+    {
+        return $this->tuteur;
+    }
     //setters
     public  function setId(int $id): void
     {
@@ -65,5 +72,10 @@
     {
         $this->dateNaissance = $dateNaissance;
     } 
+
+      public  function setTuteur(string $matricule): void
+    {
+        $this->matricule = $matricule;
+    }
 
 }

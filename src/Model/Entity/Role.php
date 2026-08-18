@@ -5,9 +5,9 @@ class Role{
     private int $id;
     private string $nomRole;
 
-    public function __construct(int $id=0,string $nomRole="")
+    public function __construct(string $nomRole="")
     {
-        $this->id = $id;
+        
         $this->nomRole = $nomRole;
     }
     //getters

@@ -1,56 +1,46 @@
 <?php
 
-    // id SERIAL PRIMARY KEY,
-    // nom VARCHAR (30) UNIQUE NOT NULL,
-    // date VARCHAR(50),
-    // actif INTEGER NOT NULL     
-class AnneScolaire{
-    private static int $id ;
-    private static string  $nom ;
-    private static DateTime $date ;
-    private static int $actif ;
+class Annescolaire
+{
+    private int $id;
+    private string $nom;
+    private int $estActif;
 
-    public function __construct(int $id ,string  $nom,DateTime $date,int $actif )
+    public function __construct(string $nom="", int $estActif = 0)
     {
-        self::$id=$id;
-        self::$nom=$nom;
-        self::$date=$date;
-        self::$actif=$actif;
-    } 
+        $this->nom = $nom;
+        $this->estActif = $estActif;
+    }
 
-    //getters
-     public  function getId(): int
+    public function getId(): int
     {
         return $this->id;
     }
-      public  function getNom(): string
+
+    public function getNom(): string
     {
         return $this->nom;
     }
-      public  function getDate(): DateTime
+
+    public function getEstActif(): int
     {
-        return $this->date;
-    }
-      public  function getActif(): int
-    {
-        return $this->actif;
+        return $this->estActif;
     }
 
-    //Setters
-    public  function setId(int $id): void
+    public function setId(int $id): void
     {
         $this->id = $id;
     }
-    public  function setNom(string $nom): void
+
+    public function setNom(string $nom): void
     {
         $this->nom = $nom;
     }
-    public  function setDate(DateTime $date): void
+
+    public function setEstActif(int $estActif): void
     {
-        $this->date = $date;
-    } 
-    public  function setActif(int $actif): void
-    {
-        $this->actif = $actif;
+        $this->estActif = $estActif;
     }
+
+    
 }

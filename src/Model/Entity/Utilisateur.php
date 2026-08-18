@@ -1,7 +1,7 @@
 <?php
     // id SERIAL PRIMARY KEY,
-    // nom VARCHAR (50) NOT NULL,
-    // prenom VARCHAR (50) NOT NULL,
+    // nomComplet VARCHAR (50) NOT NULL,
+    // password VARCHAR (50) NOT NULL,
     // telephone VARCHAR (30) UNIQUE NOT NULL,
     // email VARCHAR (30) UNIQUE NOT NULL,
     // role_id INT REFERENCES roles(id),
@@ -11,18 +11,18 @@ require_once (__DIR__)."/Role.php";
 require_once (__DIR__)."/Etablissement.php";
 class Utilisateur{
         private int $id;
-        private string $nom;
-        private string $prenom;
+        private string $nomComplet;
+        private string $password;
         private string $telephone;
         private string $email;
         private ?Role $role;
         private ?Etablissement $etablissement;
 
-    public function __construct(int $id=0,string $nom="",string $prenom ="",string $telephone ="",string $email="",?Role $role=null,?Etablissement $etablissement=null)
+    public function __construct(string $nomComplet="",string $password ="",string $telephone ="",string $email="",?Role $role=null,?Etablissement $etablissement=null)
     {
-        $this->id = $id;
-        $this->nom = $nom;
-        $this->prenom = $prenom;
+        
+        $this->nomComplet = $nomComplet;
+        $this->password = $password;
         $this->telephone = $telephone;
         $this->email = $email;
         $this->role = $role;
@@ -34,13 +34,13 @@ class Utilisateur{
     {
         return $this->id;
     }
-      public  function getNom(): string
+      public  function getNomComplet(): string
     {
-        return $this->nom;
+        return $this->nomComplet;
     }
-      public  function getPrenom(): string
+      public  function getpassword(): string
     {
-        return $this->prenom;
+        return $this->password;
     }
       public  function gettelephone(): string
     {
@@ -63,13 +63,13 @@ class Utilisateur{
     {
         $this->id = $id;
     }
-    public  function setNom(string $nom): void
+    public  function setNomComplet(string $nomComplet): void
     {
-        $this->nom = $nom;
+        $this->nomComplet = $nomComplet;
     }
-    public  function setPrenom(string $prenom): void
+    public  function setpassword(string $password): void
     {
-        $this->prenom = $prenom;
+        $this->password = $password;
     }
      public  function settelephone(string $telephone): void
     {

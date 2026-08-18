@@ -1,15 +1,16 @@
 <?php
 
-// id SERIAL PRIMARY KEY,
-// nomClasse VARCHAR (30) UNIQUE NOT NULL
+require_once (__DIR__)."/Etablissement.php";
 class Classe{
     private int $id;
     private string $nomClasse;
+    private ?Etablissement $etablissement;
 
-    public function __construct(int $id=0,string $nomClasse="")
+    public function __construct(string $nomClasse="",?Etablissement $etablissement)
     {
-        $this->id = $id;
+        
         $this->nomClasse = $nomClasse;
+        $this->etablissement = $etablissement;
     }
     //getters
        public  function getId(): int
@@ -20,6 +21,10 @@ class Classe{
     {
         return $this->nomClasse;
     }
+     public  function getEtablissement(): ?Etablissement
+    {
+        return $this->etablissement;
+    }
     //setters
 
     public  function setId(int $id): void
@@ -29,5 +34,9 @@ class Classe{
     public  function setNomClasse(string $nomClasse): void
     {
         $this->nomClasse = $nomClasse;
+    }
+     public  function setEtablissement(?Etablissement $etablissement): void
+    {
+        $this->etablissement = $etablissement;
     }
 }

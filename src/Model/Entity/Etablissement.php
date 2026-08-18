@@ -9,9 +9,9 @@ class Etablissement{
     private string $nom;
     private string $adresse;
 
-    public function __construct(int $id=0,string $nom="",string $adresse="")
+    public function __construct(string $nom="",string $adresse="")
     {
-        $this->id = $id;
+        
         $this->nom = $nom;
         $this->adresse = $adresse;
     }
