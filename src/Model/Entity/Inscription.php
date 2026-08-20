@@ -1,9 +1,9 @@
 <?php
-require_once (__DIR__)."/anneScolaire.php";
-require_once (__DIR__)."/Classe.php";
-require_once (__DIR__)."/Utilisateur.php";
-require_once (__DIR__)."/StatutInscription.php";
-require_once (__DIR__)."/Eleve.php";
+require_once dirname(__DIR__)."/Entity/AnneScolaire.php";
+require_once dirname(__DIR__)."/Entity/Classe.php";
+require_once dirname(__DIR__)."/Entity/Utilisateur.php";
+require_once dirname(__DIR__)."/Entity/StatutInscription.php";
+require_once dirname(__DIR__)."/Entity/Eleve.php";
 
 
     // id SERIAL PRIMARY KEY,
@@ -18,16 +18,16 @@ require_once (__DIR__)."/Eleve.php";
 
         private int $id;
         private ?Eleve $eleve;
-        private ?anneScolaire $anne_scolaire;
+        private ?AnneScolaire $anneScolaire;
         private ?Classe $classe;
         private  StatutInscription $statut;
         private ?Utilisateur $utilisateur;
 
-        public function __construct(Eleve $eleve, Classe $classe, anneScolaire $anne_scolaire, Utilisateur $utilisateur, StatutInscription $statut = StatutInscription::En_attente)
+        public function __construct(?Eleve $eleve=null, ?Classe $classe=null, ?AnneScolaire $anneScolaire=null, ?Utilisateur $utilisateur=null, StatutInscription $statut = StatutInscription::En_attente)
     {
         $this->eleve = $eleve;
         $this->classe = $classe;
-        $this->anne_scolaire = $anne_scolaire;
+        $this->anneScolaire = $anneScolaire;
         $this->utilisateur = $utilisateur;
         $this->statut = $statut;
     }
@@ -36,22 +36,22 @@ require_once (__DIR__)."/Eleve.php";
         return $this->id;
     }
 
-    public function getEleve(): Eleve
+    public function getEleve(): ?Eleve
     {
         return $this->eleve;
     }
 
-    public function getClasse(): Classe
+    public function getClasse(): ?Classe
     {
         return $this->classe;
     }
 
-    public function getAnnescoalire(): anneScolaire
+    public function getAnneScoalire(): ?AnneScolaire
     {
-        return $this->anne_scolaire;
+        return $this->anneScolaire;
     }
 
-    public function getUtilisateur(): Utilisateur
+    public function getUtilisateur(): ?Utilisateur
     {
         return $this->utilisateur;
     }
@@ -66,22 +66,22 @@ require_once (__DIR__)."/Eleve.php";
         $this->id = $id;
     }
 
-    public function setEleve(Eleve $eleve): void
+    public function setEleve(?Eleve $eleve): void
     {
         $this->eleve = $eleve;
     }
 
-    public function setClasse(Classe $classe): void
+    public function setClasse(?Classe $classe): void
     {
         $this->classe = $classe;
     }
 
-    public function setanne_scolaire(anneScolaire $anne_scolaire): void
+    public function setAnneScolaire(?AnneScolaire $anneScolaire): void
     {
-        $this->anne_scolaire = $anne_scolaire;
+        $this->anneScolaire = $anneScolaire;
     }
 
-    public function setUtilisateur(Utilisateur $utilisateur): void
+    public function setUtilisateur(?Utilisateur $utilisateur): void
     {
         $this->utilisateur = $utilisateur;
     }
@@ -90,4 +90,22 @@ require_once (__DIR__)."/Eleve.php";
     {
         $this->statut = $statut;
     }
+    public static function toEntity(stdClass $obj): self
+    {
+        $statut = isset($obj->statut)
+            ? (StatutInscription::tryFrom($obj->statut) ?? StatutInscription::fromDatabase($obj->statut))
+            : StatutInscription::En_attente;
+
+        $inscription = new Inscription(
+            Eleve::toEntity($obj),
+            Classe::toEntity($obj),
+            AnneScolaire::toEntity($obj),
+            Utilisateur::toEntity($obj),
+            $statut
+        );
+        if (isset($obj->id)) {
+            $inscription->setId((int)$obj->id);
+        }
+        return $inscription;
     }
+}

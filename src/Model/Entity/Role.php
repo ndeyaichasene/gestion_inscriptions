@@ -29,5 +29,15 @@ class Role{
     {
         $this->nomRole = $nomRole;
     }
+    public static function toEntity(stdClass $obj): self
+    {
+        $role = new self(nomRole: $obj->nom_role ?? $obj->nomrole ?? $obj->nomRole ?? '');
+        if (isset($obj->role_id)) {
+            $role->setId((int)$obj->role_id);
+        } elseif (isset($obj->id)) {
+            $role->setId((int)$obj->id);
+        }
+        return $role;
+    }
     
 }

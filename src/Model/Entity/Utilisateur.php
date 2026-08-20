@@ -58,6 +58,20 @@ class Utilisateur{
     {
         return $this->etablissement;
     }
+    public function getInitiales(): string
+{
+    $mots = explode(' ', trim($this->nomComplet));
+
+    $initiales = '';
+
+    foreach ($mots as $mot) {
+        if ($mot !== '') {
+            $initiales .= strtoupper($mot[0]);
+        }
+    }
+
+    return substr($initiales, 0, 2);
+}
     //setters
     public  function setId(int $id): void
     {
@@ -85,5 +99,20 @@ class Utilisateur{
     public function setEtablissement(?Etablissement $etablissement):void{
          $this->etablissement = $etablissement;
     }
+    public static function toEntity(stdClass $obj): self
+    {
+        $role = (isset($obj->nom_role) || isset($obj->nomrole) || isset($obj->role_id)) ? Role::toEntity($obj) : null;
+        $etablissement = (isset($obj->nom_etablissement) || isset($obj->etablissement_adresse) || isset($obj->adresse)) ? Etablissement::toEntity($obj) : null;
 
+        $user = new self(
+            nomComplet: $obj->nom_complet_utilisateur ?? $obj->nomcomplet ?? $obj->nomComplet ?? '',
+            password: $obj->password ?? '',
+            telephone: $obj->utilisateur_telephone ?? '',
+            email: $obj->utilisateur_email ?? $obj->email ?? '',
+            role: $role,
+            etablissement: $etablissement
+        );
+      
+        return $user;
+    }
 }

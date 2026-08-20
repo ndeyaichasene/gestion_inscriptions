@@ -15,15 +15,13 @@ require_once (__DIR__)."/Eleve.php";
         private string $prenom;
         private string $telephone;
         private string $email;
-        private ?Eleve $eleve;
 
-    public function __construct(string $nom="",string $prenom ="",string $telephone ="",string $email="",?Eleve $eleve=null)
+    public function __construct(string $nom="",string $prenom ="",string $telephone ="",string $email="")
     {
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->telephone = $telephone;
         $this->email = $email;
-        $this->eleve = $eleve;
 
     }
     //getters
@@ -43,14 +41,16 @@ require_once (__DIR__)."/Eleve.php";
     {
         return $this->telephone;
     }
-      public  function getEmail(): string
+    public function getNomComplet(): string
+    {
+        return trim($this->prenom . ' ' . $this->nom);
+    }
+    
+    public function getEmail(): string
     {
         return $this->email;
     }
-      public  function getEleve(): ?Eleve
-    {
-        return $this->eleve;
-    }
+    
     //setters
     public  function setId(int $id): void
     {
@@ -72,7 +72,20 @@ require_once (__DIR__)."/Eleve.php";
     {
         $this->email = $email;
     } 
-    public function setEleve(?Eleve $eleve):void{
-         $this->eleve = $eleve;
+   
+    public static function toEntity(stdClass $obj): self
+    {
+        $tuteur = new self(
+            nom: $obj->tuteur_nom ?? $obj->nom_tuteur ?? $obj->nom ?? '',
+            prenom: $obj->tuteur_prenom ?? $obj->prenom_tuteur ?? $obj->prenom ?? '',
+            telephone: $obj->tuteur_telephone ?? $obj->telephone ?? '',
+            email: $obj->tuteur_email ?? $obj->email ?? ''
+        );
+        if (isset($obj->tuteur_id)) {
+            $tuteur->setId((int)$obj->tuteur_id);
+        } elseif (isset($obj->id)) {
+            $tuteur->setId((int)$obj->id);
+        }
+        return $tuteur;
     }
-    }
+}

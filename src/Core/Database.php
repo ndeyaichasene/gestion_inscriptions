@@ -9,8 +9,8 @@ class Database
     {
         try {
             $instance = null;
-            $dsn = "pgsql:host=localhost;dbname=gestion_note_v2";
-            $instance = new PDO($dsn, "postgres", "postgres");
+            $dsn = "pgsql:host=localhost;dbname=amal_inscription";
+            $instance = new PDO($dsn, "aicha", "passer");
             $instance->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             return $instance;
         } catch (PDOException $e) {
@@ -22,7 +22,7 @@ class Database
     public static function query(string $sql, bool $single = true): mixed
     {
         $query = self::getInstance()->query($sql);
-        return $single ? $query->fetch() : $query->fetchAll(PDO::FETCH_OBJ);
+        return $single ? $query->fetch(PDO::FETCH_OBJ) : $query->fetchAll(PDO::FETCH_OBJ);
     }
 
     private static function prepare(string $sql, array $datas): PDOStatement
@@ -35,7 +35,7 @@ class Database
     public static function executeQuery(string $sql, array $datas, bool $single = true): mixed
     {
         $statement = self::prepare($sql, $datas);
-        return $single ? $statement->fetch() : $statement->fetchAll(PDO::FETCH_OBJ);
+        return $single ? $statement->fetch(PDO::FETCH_OBJ) : $statement->fetchAll(PDO::FETCH_OBJ);
     }
 
     public static function executeUpdate(string $sql, array $datas): int|string
